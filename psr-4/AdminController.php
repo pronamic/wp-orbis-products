@@ -98,14 +98,15 @@ final class AdminController {
 		$interval   = \sanitize_text_field( $this->get_input( '_orbis_product_interval' ) );
 
 		$data = [
-			'_orbis_product_price'       => \is_numeric( $price ) ? $price : '',
-			'_orbis_product_cost_price'  => \is_numeric( $cost_price ) ? $cost_price : '',
-			'_orbis_product_auto_renew'  => '' === $this->get_input( '_orbis_product_auto_renew' ) ? '' : '1',
-			'_orbis_product_deprecated'  => '' === $this->get_input( '_orbis_product_deprecated' ) ? '' : '1',
-			'_orbis_product_interval'    => \array_key_exists( $interval, self::get_intervals() ) ? $interval : '',
-			'_orbis_product_description' => \sanitize_textarea_field( $this->get_input( '_orbis_product_description' ) ),
-			'_orbis_product_link'        => \sanitize_url( $this->get_input( '_orbis_product_link' ) ),
-			'_orbis_product_cancel_note' => \sanitize_textarea_field( $this->get_input( '_orbis_product_cancel_note' ) ),
+			'_orbis_product_price'         => \is_numeric( $price ) ? $price : '',
+			'_orbis_product_cost_price'    => \is_numeric( $cost_price ) ? $cost_price : '',
+			'_orbis_product_auto_renew'    => '' === $this->get_input( '_orbis_product_auto_renew' ) ? '' : '1',
+			'_orbis_product_deprecated'    => '' === $this->get_input( '_orbis_product_deprecated' ) ? '' : '1',
+			'_orbis_product_interval'      => \array_key_exists( $interval, self::get_intervals() ) ? $interval : '',
+			'_orbis_product_description'   => \sanitize_textarea_field( $this->get_input( '_orbis_product_description' ) ),
+			'_orbis_product_link'          => \sanitize_url( $this->get_input( '_orbis_product_link' ) ),
+			'_orbis_product_cancel_note'   => \sanitize_textarea_field( $this->get_input( '_orbis_product_cancel_note' ) ),
+			'_orbis_product_pro_rata_note' => \sanitize_textarea_field( $this->get_input( '_orbis_product_pro_rata_note' ) ),
 		];
 
 		foreach ( $data as $key => $value ) {

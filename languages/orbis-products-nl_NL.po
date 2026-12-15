@@ -8,7 +8,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "POT-Creation-Date: 2024-03-18T13:39:00+00:00\n"
-"PO-Revision-Date: 2026-11-23T10:15:59+00:00\n"
+"PO-Revision-Date: 2026-12-15T15:12:35+00:00\n"
 "Language: nl_NL\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "X-Poedit-KeywordsList: __;_e;_x:2c,1;esc_attr__\n"
@@ -43,56 +43,66 @@ msgstr "Pronamic"
 msgid "https://www.pronamic.eu/"
 msgstr "https://www.pronamic.nl/"
 
-#: admin/meta-box-product-details.php:50
-#: psr-4/AdminController.php:230
+#: admin/meta-box-product-details.php:51
+#: psr-4/AdminController.php:231
 msgid "Orbis ID"
 msgstr "Orbis ID"
 
-#: admin/meta-box-product-details.php:58
-#: psr-4/AdminController.php:227
+#: admin/meta-box-product-details.php:59
+#: psr-4/AdminController.php:228
 #: templates/product-details.php:41
 msgid "Price"
 msgstr "Prijs"
 
-#: admin/meta-box-product-details.php:66
-#: psr-4/AdminController.php:228
+#: admin/meta-box-product-details.php:67
+#: psr-4/AdminController.php:229
 #: templates/product-details.php:44
 msgid "Cost Price"
 msgstr "Kostprijs"
 
-#: admin/meta-box-product-details.php:74
+#: admin/meta-box-product-details.php:75
 #: templates/product-details.php:47
 msgid "Auto Renew"
 msgstr "Automatisch verlengen"
 
-#: admin/meta-box-product-details.php:79
+#: admin/meta-box-product-details.php:80
 msgid "Auto renew subscription product"
 msgstr "Abonnement product automatisch verlengen"
 
-#: admin/meta-box-product-details.php:85
-#: psr-4/AdminController.php:229
+#: admin/meta-box-product-details.php:86
+#: psr-4/AdminController.php:230
 msgid "Deprecated"
 msgstr "Vervallen"
 
-#: admin/meta-box-product-details.php:90
+#: admin/meta-box-product-details.php:91
 msgid "Deprecated subscription product"
 msgstr "Vervallen abonnement product"
 
-#: admin/meta-box-product-details.php:96
+#: admin/meta-box-product-details.php:97
 msgid "Interval"
 msgstr "Interval"
 
-#: admin/meta-box-product-details.php:117
+#: admin/meta-box-product-details.php:118
 msgid "Description"
 msgstr "Beschrijving"
 
-#: admin/meta-box-product-details.php:125
+#: admin/meta-box-product-details.php:126
 msgid "Link"
 msgstr "Link"
 
-#: admin/meta-box-product-details.php:133
+#: admin/meta-box-product-details.php:134
 msgid "Cancel Note"
 msgstr "Annuleren opmerking"
+
+#: admin/meta-box-product-details.php:142
+msgid "Pro Rata Note"
+msgstr "Pro rata opmerking"
+
+#. translators: 1: name placeholder, 2: date placeholder
+#: admin/meta-box-product-details.php:152
+#, php-format
+msgid "Shown on the invoice above the child subscriptions of a subscription of this product that are billed pro rata. Use %1$s for the subscription name and %2$s for the renewal date."
+msgstr "Wordt op de factuur getoond boven de onderliggende abonnementen van een abonnement op dit product die pro rata worden gefactureerd. Gebruik %1$s voor de naam van het abonnement en %2$s voor de verlengdatum."
 
 #: psr-4/AbilitiesController.php:61
 msgid "Abilities for working with the products in Orbis, such as hosting packages and licenses that are sold as subscriptions."
@@ -240,12 +250,12 @@ msgstr "Per kwartaal"
 msgid "Product Details"
 msgstr "Product details"
 
-#: psr-4/AdminController.php:268
+#: psr-4/AdminController.php:269
 #: templates/product-details.php:48
 msgid "No"
 msgstr "Nee"
 
-#: psr-4/AdminController.php:268
+#: psr-4/AdminController.php:269
 #: templates/product-details.php:48
 msgid "Yes"
 msgstr "Ja"

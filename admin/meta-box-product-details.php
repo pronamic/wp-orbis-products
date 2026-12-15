@@ -39,6 +39,7 @@ $interval     = $get_meta( '_orbis_product_interval' );
 $description  = $get_meta( '_orbis_product_description' );
 $product_link = $get_meta( '_orbis_product_link' );
 $cancel_note  = $get_meta( '_orbis_product_cancel_note' );
+$pro_rata     = $get_meta( '_orbis_product_pro_rata_note' );
 
 \wp_nonce_field( 'orbis_save_product_details', 'orbis_product_details_meta_box_nonce' );
 
@@ -134,6 +135,27 @@ $cancel_note  = $get_meta( '_orbis_product_cancel_note' );
 			</th>
 			<td>
 				<textarea id="orbis_product_cancel_note" name="_orbis_product_cancel_note" rows="3" cols="60"><?php echo \esc_textarea( $cancel_note ); ?></textarea>
+			</td>
+		</tr>
+		<tr valign="top">
+			<th scope="row">
+				<label for="orbis_product_pro_rata_note"><?php \esc_html_e( 'Pro Rata Note', 'orbis-products' ); ?></label>
+			</th>
+			<td>
+				<textarea id="orbis_product_pro_rata_note" name="_orbis_product_pro_rata_note" rows="3" cols="60" aria-describedby="orbis_product_pro_rata_note_description"><?php echo \esc_textarea( $pro_rata ); ?></textarea>
+
+				<p id="orbis_product_pro_rata_note_description" class="description">
+					<?php
+
+					\printf(
+						/* translators: 1: name placeholder, 2: date placeholder */
+						\esc_html__( 'Shown on the invoice above the child subscriptions of a subscription of this product that are billed pro rata. Use %1$s for the subscription name and %2$s for the renewal date.', 'orbis-products' ),
+						'<code>{name}</code>',
+						'<code>{date}</code>'
+					);
+
+					?>
+				</p>
 			</td>
 		</tr>
 	</tbody>
