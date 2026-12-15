@@ -149,7 +149,7 @@ $pro_rata     = $get_meta( '_orbis_product_pro_rata_note' );
 
 					\printf(
 						/* translators: 1: name placeholder, 2: date placeholder */
-						\esc_html__( 'Shown on the invoice above the child subscriptions of a subscription of this product that are billed pro rata. Use %1$s for the subscription name and %2$s for the renewal date.', 'orbis-products' ),
+						\esc_html__( 'Added to the invoice lines of the child subscriptions of a subscription of this product that are billed pro rata, for example to explain why. Use %1$s for the subscription name and %2$s for the renewal date.', 'orbis-products' ),
 						'<code>{name}</code>',
 						'<code>{date}</code>'
 					);

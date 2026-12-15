@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-15T15:12:35+00:00\n"
+"POT-Creation-Date: 2026-12-15T15:28:05+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: orbis-products\n"
@@ -98,7 +98,7 @@ msgstr ""
 #. translators: 1: name placeholder, 2: date placeholder
 #: admin/meta-box-product-details.php:152
 #, php-format
-msgid "Shown on the invoice above the child subscriptions of a subscription of this product that are billed pro rata. Use %1$s for the subscription name and %2$s for the renewal date."
+msgid "Added to the invoice lines of the child subscriptions of a subscription of this product that are billed pro rata, for example to explain why. Use %1$s for the subscription name and %2$s for the renewal date."
 msgstr ""
 
 #: psr-4/AbilitiesController.php:61
