@@ -109,6 +109,7 @@ final class Plugin {
 					'editor',
 					'author',
 					'comments',
+					'orbis-archiving',
 				],
 				'has_archive'   => true,
 				'rewrite'       => [

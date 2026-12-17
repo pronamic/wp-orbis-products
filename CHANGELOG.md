@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Products can be archived with the Orbis Archiver plugin (`orbis-archiving` post type support).
 - Deployer configuration (`deploy.php`) and `composer deploy` script.
 - PHPStan (level max) and Rector.
 
