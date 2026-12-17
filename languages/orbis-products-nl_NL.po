@@ -8,7 +8,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "POT-Creation-Date: 2024-03-18T13:39:00+00:00\n"
-"PO-Revision-Date: 2026-12-15T15:28:06+00:00\n"
+"PO-Revision-Date: 2026-12-17T11:04:31+00:00\n"
 "Language: nl_NL\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "X-Poedit-KeywordsList: __;_e;_x:2c,1;esc_attr__\n"
@@ -318,7 +318,6 @@ msgid "products"
 msgstr "producten"
 
 #: psr-4/Plugin.php:118
-#: psr-4/Plugin.php:131
 msgid "Product Changes"
 msgstr "Productwijzigingen"
 
@@ -363,6 +362,12 @@ msgstr "Geen productwijzigingen gevonden in de prullenbak"
 #: psr-4/Plugin.php:130
 msgid "Parent Product Changes:"
 msgstr "Bovenliggende productwijzigingen:"
+
+#: psr-4/Plugin.php:131
+#: psr-4/Plugin.php:132
+msgctxt "product changes menu name"
+msgid "Changes"
+msgstr "Wijzigingen"
 
 #: psr-4/Plugin.php:139
 msgctxt "slug"
