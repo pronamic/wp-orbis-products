@@ -104,7 +104,12 @@ final class Plugin {
 				'public'        => true,
 				'menu_position' => 30,
 				'menu_icon'     => 'dashicons-archive',
-				'supports'      => [ 'title', 'editor', 'author', 'comments' ],
+				'supports'      => [
+					'title',
+					'editor',
+					'author',
+					'comments',
+				],
 				'has_archive'   => true,
 				'rewrite'       => [
 					'slug' => \_x( 'products', 'slug', 'orbis-products' ),
