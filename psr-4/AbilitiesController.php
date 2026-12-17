@@ -130,6 +130,10 @@ final readonly class AbilitiesController {
 					'type'        => 'boolean',
 					'description' => \__( 'Whether the product is deprecated and no longer sold.', 'orbis-products' ),
 				],
+				'archived'          => [
+					'type'        => 'boolean',
+					'description' => \__( 'Whether the product is archived.', 'orbis-products' ),
+				],
 				'twinfield_article' => [
 					'type'        => 'string',
 					'description' => \__( 'Twinfield article code, empty if not set.', 'orbis-products' ),
@@ -179,6 +183,11 @@ final readonly class AbilitiesController {
 						'deprecated' => [
 							'type'        => 'boolean',
 							'description' => \__( 'Limit the results to deprecated (true) or not deprecated (false) products. Omit to return both.', 'orbis-products' ),
+						],
+						'archived'   => [
+							'type'        => [ 'boolean', 'null' ],
+							'description' => \__( 'Limit the results to archived (true) or not archived (false) products, or pass null to return both. Archived products are excluded by default.', 'orbis-products' ),
+							'default'     => false,
 						],
 						'interval'   => [
 							'type'        => 'string',
@@ -264,6 +273,7 @@ final readonly class AbilitiesController {
 
 		$search     = $input['search'] ?? '';
 		$deprecated = $input['deprecated'] ?? null;
+		$archived   = \array_key_exists( 'archived', $input ) ? $input['archived'] : false;
 		$interval   = $input['interval'] ?? '';
 		$per_page   = $input['per_page'] ?? 20;
 		$page       = $input['page'] ?? 1;
@@ -275,6 +285,7 @@ final readonly class AbilitiesController {
 		$like   = '' === $search ? '' : '%' . $wpdb->esc_like( $search ) . '%';
 
 		$deprecated = \is_bool( $deprecated ) ? (int) $deprecated : -1;
+		$archived   = \is_bool( $archived ) ? (int) $archived : -1;
 
 		$interval = \is_string( $interval ) && \array_key_exists( $interval, AdminController::get_intervals() ) ? $interval : '';
 
@@ -298,6 +309,23 @@ final readonly class AbilitiesController {
 						AND
 					( %d = -1 OR product.deprecated = %d )
 						AND
+					(
+						%d = -1
+							OR
+						EXISTS (
+							SELECT
+								1
+							FROM
+								%i AS archived
+							WHERE
+								archived.post_id = product.post_id
+									AND
+								archived.meta_key = '_orbis_archived_at'
+									AND
+								archived.meta_value != ''
+						) = %d
+					)
+						AND
 					( %s = '' OR product.`interval` = %s );
 				SQL,
 				$table,
@@ -307,6 +335,9 @@ final readonly class AbilitiesController {
 				$like,
 				$deprecated,
 				$deprecated,
+				$archived,
+				$wpdb->postmeta,
+				$archived,
 				$interval,
 				$interval
 			)
@@ -335,6 +366,23 @@ final readonly class AbilitiesController {
 						AND
 					( %d = -1 OR product.deprecated = %d )
 						AND
+					(
+						%d = -1
+							OR
+						EXISTS (
+							SELECT
+								1
+							FROM
+								%i AS archived
+							WHERE
+								archived.post_id = product.post_id
+									AND
+								archived.meta_key = '_orbis_archived_at'
+									AND
+								archived.meta_value != ''
+						) = %d
+					)
+						AND
 					( %s = '' OR product.`interval` = %s )
 				ORDER BY
 					product.name ASC
@@ -350,6 +398,9 @@ final readonly class AbilitiesController {
 				$like,
 				$deprecated,
 				$deprecated,
+				$archived,
+				$wpdb->postmeta,
+				$archived,
 				$interval,
 				$interval,
 				$per_page,
@@ -502,6 +553,7 @@ final readonly class AbilitiesController {
 			'interval_label'    => $intervals[ $interval ] ?? $interval,
 			'auto_renew'        => (bool) $row->auto_renew,
 			'deprecated'        => (bool) $row->deprecated,
+			'archived'          => '' !== $get_meta( '_orbis_archived_at' ),
 			'twinfield_article' => (string) $row->twinfield_article,
 			'time_per_year'     => null === $row->time_per_year ? null : (int) $row->time_per_year,
 			'description'       => $get_meta( '_orbis_product_description' ),
